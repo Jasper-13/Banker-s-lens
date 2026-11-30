@@ -1,0 +1,31 @@
+{
+  "name": "bankerlens",
+  "private": true,
+  "version": "0.8.0",
+  "description": "Personal decision-support web app for a banker: company analysis, credit risk rating and pricing, macro indicators and scenario stress tests, bond and T-bill pricing, DCF valuation and a cash-flow screener (Nigeria / CBN focus).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "docs": "tsx scripts/genFormulas.ts",
+    "parity": "bash scripts/parity.sh"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

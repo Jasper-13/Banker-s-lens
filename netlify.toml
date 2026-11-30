@@ -1,0 +1,22 @@
+# Netlify build settings for BankerLens.
+# The app is a static single-page app plus one Netlify Function (netlify/functions/macro.ts) that fetches
+# live macro indicators. It needs one environment variable in the Netlify site settings:
+#   FRED_API_KEY   a free key from https://fred.stlouisfed.org/docs/api/api_key.html
+# A second function (netlify/functions/extract.ts) reads PDF statements with Claude. It needs two more variables:
+#   ANTHROPIC_API_KEY     your Anthropic API key
+#   EXTRACT_ACCESS_CODE   a code you choose, typed into the app before a PDF is sent (the function refuses without it)
+# Without them the Import PDF tab reports that reading is not set up; everything else works.
+# Without the key the app still works: you enter macro values by hand, and the exchange rate still fetches.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
